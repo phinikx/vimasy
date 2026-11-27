@@ -1,5 +1,5 @@
 /* Service Worker für Project ViMaSy. Version bei jeder Änderung an index.html erhöhen. */
-const VERSION='vimasy-v3';
+const VERSION='vimasy-v4';
 const SHELL=['./','index.html','manifest.json','icons/icon-v2.svg','icons/icon-192-v2.png','icons/icon-512-v2.png','icons/maskable-512-v2.png','icons/apple-touch-icon-v2.png'];
 
 self.addEventListener('install',e=>{
@@ -16,7 +16,7 @@ self.addEventListener('fetch',e=>{
   const url=new URL(req.url);
   // Seitenaufrufe: Netz zuerst, bei Offline die gespeicherte App
   if(req.mode==='navigate'){
-    e.respondWith(fetch(req).then(r=>{const cp=r.clone();caches.open(VERSION).then(c=>c.put('index.html',cp));return r}).catch(()=>caches.match('index.html')));
+    e.respondWith(fetch(req,{cache:'no-store'}).then(r=>{const cp=r.clone();caches.open(VERSION).then(c=>c.put('index.html',cp));return r}).catch(()=>caches.match('index.html')));
     return;
   }
   // Eigene Dateien: Cache zuerst
