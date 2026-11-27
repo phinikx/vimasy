@@ -1,6 +1,6 @@
 /* Service Worker für Project ViMaSy. Version bei jeder Änderung an index.html erhöhen. */
-const VERSION='vimasy-v1';
-const SHELL=['./','index.html','manifest.json','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png'];
+const VERSION='vimasy-v3';
+const SHELL=['./','index.html','manifest.json','icons/icon-v2.svg','icons/icon-192-v2.png','icons/icon-512-v2.png','icons/maskable-512-v2.png','icons/apple-touch-icon-v2.png'];
 
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(VERSION).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));
